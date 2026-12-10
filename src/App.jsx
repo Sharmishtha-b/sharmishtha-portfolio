@@ -151,7 +151,7 @@ function ProjectCard({ p, delay }) {
         <div className="cover-art" style={p.image ? undefined : { background: `radial-gradient(circle at 18% 22%, ${a} 0%, transparent 55%), radial-gradient(circle at 85% 85%, ${b} 0%, transparent 50%), ${bg}` }}>
           {p.image ? <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /> : <CoverArt art={p.art} />}
         </div>
-        <span className="glass mono absolute left-[18px] top-[18px] rounded-full px-3 py-2 text-[11px]">{p.tag}</span>
+        <span className="glass mono absolute left-[18px] top-[18px] rounded-full px-3 py-2 text-[11px]" style={p.image ? { background: "rgba(9,8,13,.72)" } : undefined}>{p.tag}</span>
       </div>
       <div className="flex items-center justify-between gap-4 px-6 pt-[22px] pb-6">
         <div className="flex flex-col gap-1.5 min-w-0">
