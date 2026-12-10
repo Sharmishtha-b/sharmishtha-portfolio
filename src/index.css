@@ -127,6 +127,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @keyframes twinkle { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* a wide card takes the whole row on bigger screens */
+@media (min-width: 768px) {
+  .card-wide { grid-column: 1 / -1; }
+  .card-wide .cover { height: clamp(300px, 36vw, 430px); }
+}
+
 @media (max-width: 900px) {
   .graph-wrap { width: 360px; }
   .cover { height: 230px; }

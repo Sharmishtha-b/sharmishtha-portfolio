@@ -22,8 +22,17 @@ export const tools = [
 //           e.g. "/projects/pipeline.png". Empty = gradient cover + drawing.
 // - art:    drawing used when there's no image: "curve" | "spiral" | "words" | "scatter"
 // - colors: [blob 1, blob 2, background] for the gradient cover
+// - wide:   true makes the card fill the whole row
 // - href:   where the card links to (GitHub, demo, write-up). "" = not clickable.
 export const projects = [
+  {
+    name: "Low Tide",
+    blurb: "42 years of ocean data on a glass globe. Pick a coast, drag through time, and see what the sea looks like now.",
+    tag: "live · data viz · three.js",
+    href: "https://sharmishtha-b.github.io/low-tide/",
+    image: "/projects/low-tide.webp",
+    wide: true,
+  },
   {
     name: "Customer churn prediction",
     blurb: "More time on features and business meaning than the model. That’s where the work is.",

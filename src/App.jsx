@@ -146,7 +146,7 @@ function ProjectCard({ p, delay }) {
   const external = p.href && p.href.startsWith("http");
   return (
     <Reveal as="a" delay={delay} href={p.href || undefined} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}
-      className="card" style={{ cursor: p.href ? "pointer" : "default" }}>
+      className={p.wide ? "card card-wide" : "card"} style={{ cursor: p.href ? "pointer" : "default" }}>
       <div className="cover">
         <div className="cover-art" style={p.image ? undefined : { background: `radial-gradient(circle at 18% 22%, ${a} 0%, transparent 55%), radial-gradient(circle at 85% 85%, ${b} 0%, transparent 50%), ${bg}` }}>
           {p.image ? <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /> : <CoverArt art={p.art} />}
