@@ -1,5 +1,5 @@
 // All the words on the site live here. Edit this file to change the content.
-// Keep dates and numbers the same as the résumé and the project reports.
+// Keep dates and numbers the same as the resume and the project reports.
 
 export const links = {
   email: "sharmishthabhar@gmail.com",
@@ -8,14 +8,15 @@ export const links = {
   resume: "/resume.pdf",
 };
 
-// EXPERIENCE. One or two sentences each.
+// EXPERIENCE. All of this was team work, and past colleagues may read it.
+// Say "part of the team" or "helped", and leave out anything that could identify a client.
+export const pwcIntro = "I was part of client project teams, mostly on the data engineering side. What interested me most was the business side: working out what a client was trying to decide before building anything.";
 export const pwc = [
-  { title: "Worked directly with clients", text: "Turned unclear business problems into scoped analytics projects, and presented the findings to senior stakeholders.", tools: "Scoping, presentations, delivery" },
-  { title: "Moved a client off a 30-year-old platform", text: "Modelled and rebuilt their data on Snowflake, from kickoff to handover.", tools: "Snowflake, dbt, AWS Glue" },
-  { title: "Replaced manual reports with dashboards", text: "Built automated Power BI dashboards, and checked that the numbers matched before go-live.", tools: "Power BI, SQL" },
-  { title: "Moved old Teradata jobs to Databricks", text: "Converted DataStage and JCL jobs into SQL, then tested and fixed them until they ran correctly.", tools: "Databricks, SQL" },
-  { title: "Tracked down wrong numbers", text: "Traced data mismatches through the pipelines with clients, and fixed the cause.", tools: "Informatica IICS, SQL" },
-  { title: "Found the forecast that worked best", text: "Compared four models on stock for a major homebuilder. The statistical ones beat machine learning, and guided what to order.", tools: "Internship. ARIMA, Holt-Winters, Random Forest, XGBoost" },
+  { title: "Legacy platform to Snowflake", text: "Part of the team that moved a client from a legacy platform to Snowflake, from kickoff to handover. Worked on data modelling and transformation in dbt, with AWS Glue bringing the data in." },
+  { title: "Teradata to Databricks", text: "Joined the migration team during system integration testing. Helped convert DataStage jobs into SQL on Databricks, and checked that they ran correctly." },
+  { title: "Informatica IICS pipelines", text: "Helped build and test pipelines for a source system migration, and worked with the team and the client to find the cause of data issues." },
+  { title: "Power BI reporting", text: "Helped build automated dashboards using SQL, and checked the numbers against existing reports before go-live." },
+  { title: "Forecasting, during the internship", text: "Worked with a project team comparing statistical and machine learning models to support a client’s inventory planning." },
 ];
 
 // MAIN PROJECTS: the big ones. The section stays hidden while this list is empty.
@@ -47,17 +48,17 @@ export const unfinished = [
 // UNDERGRADUATE WORK: only the ones that hold up. Results are from the report and the notebooks.
 const repo = (name) => `https://github.com/Sharmishtha-b/${name}`;
 export const undergrad = [
-  { name: "Spotting Parkinson’s from a drawn spiral", data: "Final-year project, team of two", text: "People with Parkinson’s often draw a shakier spiral. We trained two models to spot it, and a random forest beat a neural network, 85% to 80%.", code: "" },
+  { name: "Spotting Parkinson’s from a drawn spiral", data: "Final-year project, team of two", text: "People with Parkinson’s often draw a shakier spiral. Our model caught 96% of patients, but it also flagged about half of the healthy people. A useful first look, not a diagnosis.", code: "" },
   { name: "Predicting which customers leave", data: "7,043 customers", text: "Compared five models on telecom data. Logistic regression did best, at 80% accuracy.", code: repo("Customer-Churn-Prediction---Project") },
   { name: "Reading handwritten letters", data: "372,450 images", text: "A neural network that gets 98% of letters right on images it hadn’t seen.", code: repo("Handwritten-Character-Recognition") },
 ];
 export const firstBuild = { text: "It started in high school, when I built a library system in Django with two others.", code: repo("swiftlib-django") };
 
 export const skills = [
-  ["Working with people", "Scoping, stakeholder presentations, client delivery, mentoring"],
-  ["Analysis and AI", "SQL, Python, R, forecasting, machine learning"],
-  ["Data platforms", "Snowflake, dbt, Databricks, AWS Glue, Informatica IICS, Teradata, Azure, PostgreSQL"],
-  ["Showing it to people", "Power BI, Tableau, JavaScript, Three.js"],
+  ["Data", "Snowflake, dbt, Databricks, AWS Glue, Informatica IICS"],
+  ["AI", "Claude Code, Codex, Hugging Face models, model evaluation"],
+  ["Programming", "Python, SQL, JavaScript, R"],
+  ["Dashboards and cloud", "Power BI, Tableau, AWS, Azure"],
 ];
 
 export const education = [
@@ -66,9 +67,9 @@ export const education = [
 ];
 
 export const extras = [
-  ["Certificates", "Azure AZ\u2060-\u2060900, AI\u2060-\u2060900 and DP\u2060-\u2060900. AWS Machine Learning. McKinsey Forward."],
-  ["Programmes", "Selected for Amazon ML Summer School 2023."],
-  ["Leadership", "Head of Logistics, IEEE SRM Student Chapter. Member of Women in Engineering."],
-  ["Languages", "English and Hindi."],
+  ["Certifications", "Azure AZ\u2060-\u2060900, AI\u2060-\u2060900 and DP\u2060-\u2060900. AWS Machine Learning."],
+  ["Programs", "McKinsey Forward. Amazon ML Summer School 2023."],
+  ["In college", "Head of Logistics for SRM’s IEEE student chapter, where I also hosted events. On the committee for Aaruush, the college tech fest. Member of Women in Engineering."],
+  ["Speaks", "English and Hindi."],
   ["Outside work", "Dance, basketball, cooking, and a lot of films and shows."],
 ];

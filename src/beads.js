@@ -3,11 +3,12 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const RAMP = ["#1f6bff", "#6f86ff", "#b678ff", "#ff5ba6", "#ff1f55", "#c00026"].map((c) => new THREE.Color(c));
 const COLUMNS = 41, TALLEST = 31, FOOT = 60; // TALLEST in beads. FOOT: room for the line of text underneath.
 const SORT_AT = 2.1; // seconds of mess before the sorting starts
 
-export function startBeads(canvas, { calm }) {
+export function startBeads(canvas, { calm, colours }) {
+  let ramp = colours.map((c) => new THREE.Color(c));
+  const tint = (t, out) => { const k = Math.min(Math.floor(t * 5), 4); return out.copy(ramp[k]).lerp(ramp[k + 1], t * 5 - k); };
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 1, 0, -1, -300, 300);
@@ -36,12 +37,11 @@ export function startBeads(canvas, { calm }) {
     const mess = beads.length === 0 && !calm;
     beads = [];
     for (let c = 0; c < COLUMNS; c++) {
-      const t = c / (COLUMNS - 1), tall = Math.round(2 + (TALLEST - 2) * t ** 1.45), k = Math.min(Math.floor(t * 5), 4);
-      const shade = RAMP[k].clone().lerp(RAMP[k + 1], t * 5 - k);
+      const t = c / (COLUMNS - 1), tall = Math.round(2 + (TALLEST - 2) * t ** 1.45);
       for (let row = 0; row < tall; row++) for (let i = 0; i < wide; i++) {
         const hx = edge + (c + 0.5) * pitch + (i - (wide - 1) / 2) * r * 2, hy = floor - r - row * r * 2;
         const x = mess ? W * (phone ? Math.random() : 0.52 + Math.random() * 0.46) : hx, y = mess ? (phone ? H * 0.52 : -r * 2 - Math.random() * 60) : hy;
-        beads.push({ hx, hy, x, y, ox: x, oy: y, z: 0, vx: 0, vy: 0, loose: 0, grow: mess ? 0 : 1, wait: mess ? clock + Math.random() * 1.1 : 0, pile: mess, go: clock + SORT_AT + c * 0.026 + Math.random() * 0.16, shade });
+        beads.push({ hx, hy, x, y, ox: x, oy: y, z: 0, vx: 0, vy: 0, loose: 0, grow: mess ? 0 : 1, wait: mess ? clock + Math.random() * 1.1 : 0, pile: mess, go: clock + SORT_AT + c * 0.026 + Math.random() * 0.16, t, shade: tint(t, new THREE.Color()) });
       }
     }
     if (mesh) { scene.remove(mesh); mesh.dispose(); }
@@ -108,11 +108,22 @@ export function startBeads(canvas, { calm }) {
     }
   };
 
+  // Beads near the pointer bob up a little, and the light follows it.
+  const nudge = (x, y) => {
+    for (const b of beads) {
+      const d = Math.hypot(b.x - x, b.y - y);
+      if (d < r * 9 && !b.pile && b.loose <= 0) b.vy -= (1 - d / (r * 9)) * 34;
+    }
+  };
+  const lamp = { x: -0.6, y: 1 };
+
   let held = false, px = 0, py = 0;
   const at = (e) => { const box = canvas.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
   const move = (e) => {
     const [x, y] = at(e);
     if (held && !calm) knock(x, y, (x - px) * 22, (y - py) * 22, Math.max(46, r * 7), 160);
+    else if (!calm) nudge(x, y);
+    lamp.x = (x / W - 0.5) * 2.6; lamp.y = 1.2 - y / H;
     px = x; py = y;
   };
   const down = (e) => { [px, py] = at(e); held = e.pointerType === "mouse"; if (!calm) knock(px, py, 0, 0, Math.max(60, r * 10), 620); };
@@ -121,13 +132,20 @@ export function startBeads(canvas, { calm }) {
   canvas.addEventListener("pointerdown", down);
   addEventListener("pointerup", up);
 
-  const m = new THREE.Matrix4();
+  const m = new THREE.Matrix4(), want = new THREE.Color();
+  let fading = 0;
   let before = performance.now(), owed = 0, seen = true, frame = 0;
   const tick = (now) => {
     frame = requestAnimationFrame(tick);
     owed = Math.min(owed + (now - before) / 1000, 0.05); before = now;
     if (!seen) return;
     while (owed >= 1 / 120) { step(1 / 120); owed -= 1 / 120; }
+    sun.position.x += (lamp.x - sun.position.x) * 0.06; sun.position.y += (lamp.y - sun.position.y) * 0.06;
+    if (fading > 0) {
+      fading--;
+      beads.forEach((b, i) => mesh.setColorAt(i, b.shade.lerp(tint(b.t, want), fading ? 0.1 : 1)));
+      mesh.instanceColor.needsUpdate = true;
+    }
     beads.forEach((b, i) => { const s = r * 0.985 * b.grow; m.makeScale(s, s, s).setPosition(b.x, -b.y, b.z); mesh.setMatrixAt(i, m); });
     mesh.instanceMatrix.needsUpdate = true;
     renderer.render(scene, camera);
@@ -136,9 +154,15 @@ export function startBeads(canvas, { calm }) {
   layout(); size.observe(canvas); view.observe(canvas);
   frame = requestAnimationFrame(tick);
 
-  return () => {
+  const recolour = (next) => {
+    ramp = next.map((c) => new THREE.Color(c));
+    fading = calm ? 1 : 50;
+    if (!calm) for (const b of beads) if (!b.pile) b.vy -= 120 + 260 * Math.random(); // a little hop
+  };
+  const stop = () => {
     cancelAnimationFrame(frame); size.disconnect(); view.disconnect();
     canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerdown", down); removeEventListener("pointerup", up);
     mesh?.dispose(); shape.dispose(); skin.dispose(); room.dispose(); renderer.dispose();
   };
+  return { stop, recolour };
 }

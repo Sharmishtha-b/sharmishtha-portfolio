@@ -1,19 +1,55 @@
-import { useEffect, useRef } from "react";
-import { education, extras, firstBuild, links, mainProjects, pwc, side, skills, undergrad, unfinished } from "./data";
+import { useEffect, useRef, useState } from "react";
+import { education, extras, firstBuild, links, mainProjects, pwc, pwcIntro, side, skills, undergrad, unfinished } from "./data";
+import { moods } from "./moods";
 
 const out = { target: "_blank", rel: "noreferrer" };
 
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* A messy pile that sorts itself into columns. Decoration: the page works without it. */
-function Beads() {
-  const canvas = useRef(null);
+function Beads({ colours }) {
+  const canvas = useRef(null), beads = useRef(null), latest = useRef(colours);
   useEffect(() => {
-    let stop, gone = false;
+    let gone = false;
     import("./beads")
-      .then(({ startBeads }) => { if (!gone) stop = startBeads(canvas.current, { calm: matchMedia("(prefers-reduced-motion: reduce)").matches }); })
+      .then(({ startBeads }) => { if (!gone) beads.current = startBeads(canvas.current, { calm: still(), colours: latest.current }); })
       .catch(() => {});
-    return () => { gone = true; stop?.(); };
+    return () => { gone = true; beads.current?.stop(); beads.current = null; };
   }, []);
+  useEffect(() => {
+    if (latest.current === colours) return;
+    latest.current = colours;
+    beads.current?.recolour(colours);
+  }, [colours]);
   return <canvas ref={canvas} aria-hidden="true" />;
+}
+
+/* The name. Each letter hops when you point at it. */
+const Name = ({ children }) => (
+  <h1 aria-label={children}>
+    {children.split(" ").map((word) => <span key={word} className="word" aria-hidden="true">{[...word].map((l, i) => <span key={i}>{l}</span>)}</span>)}
+  </h1>
+);
+
+/* Mood lighting, remembered for the next visit. */
+function useMood() {
+  const [n, setN] = useState(() => { try { return Math.max(0, moods.findIndex((m) => m.id === localStorage.getItem("mood"))); } catch { return 0; } });
+  useEffect(() => {
+    document.documentElement.dataset.mood = moods[n].id;
+    try { localStorage.setItem("mood", moods[n].id); } catch { /* private window */ }
+  }, [n]);
+  return [moods[n], () => setN((n + 1) % moods.length)];
+}
+
+/* Adds .in to each .plop the first time it scrolls into view. */
+function usePlops() {
+  useEffect(() => {
+    if (still()) return;
+    document.documentElement.classList.add("lively");
+    const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".plop").forEach((el) => seen.observe(el));
+    return () => seen.disconnect();
+  }, []);
 }
 
 const Picture = ({ of }) => <img src={of.image} width={of.size[0]} height={of.size[1]} alt={of.alt} loading="lazy" />;
@@ -49,6 +85,8 @@ function MainProject({ project }) {
 }
 
 export default function App() {
+  const [mood, nextMood] = useMood();
+  usePlops();
   return (
     <>
       <nav aria-label="Main">
@@ -57,39 +95,43 @@ export default function App() {
         <a href={mainProjects.length ? "#main-projects" : "#side"}>Projects</a>
         <a href="#about">Skills</a>
         <a href="#contact">Contact</a>
+        <button type="button" className="mood" onClick={nextMood} aria-label={`Mood lighting: ${mood.name}. Change it.`}><span>{mood.name}</span></button>
       </nav>
 
       <main id="top">
         <section className="hero">
           <div className="intro">
-            <h1>Sharmishtha Bharti</h1>
+            <Name>Sharmishtha Bharti</Name>
             <p>
-              I’m a business and data analyst in Singapore. At PwC I worked with clients to turn unclear problems into data projects, then helped deliver them. Now I’m doing a master’s in Business Analytics at NUS.
+              I’m a business and data analyst in Singapore. I spent two years on data and analytics teams at PwC, and now I’m doing a master’s in Business Analytics at NUS.
             </p>
             <p className="actions">
-              <a className="button" href={links.resume} {...out}>Résumé</a>
+              <a className="button" href={links.resume} {...out}>Resume</a>
               <a href={`mailto:${links.email}`}>Email</a>
               <a href={links.linkedin} {...out}>LinkedIn</a>
               <a href={links.github} {...out}>GitHub</a>
             </p>
           </div>
-          <Beads />
+          <Beads colours={mood.beads} />
           <p className="caption">Drag through the beads to mess them up.</p>
         </section>
 
         <section className="experience wrap" id="experience">
           <header className="head">
             <h2>Two years at PwC</h2>
-            <p>Associate, Data &amp; Analytics, Aug 2024 to Jun 2026, after joining as an intern in Apr 2024. Bangalore, India. I also mentored interns and new hires.</p>
+            <p>Associate, Data &amp; Analytics, Aug 2024 to Jun 2026.<br />Intern, Apr to Aug 2024.<br />Bangalore, India.</p>
+            <p className="own">{pwcIntro}</p>
           </header>
           <ul>
             {pwc.map((job) => (
-              <li key={job.title}>
+              <li key={job.title} className="plop">
                 <h3>{job.title}</h3>
                 <p>{job.text}</p>
-                <p className="soft">{job.tools}</p>
               </li>
             ))}
+            <li className="plop">
+              <p>Also took part in presenting findings to stakeholders, and helped interns and new joiners get started.</p>
+            </li>
           </ul>
         </section>
 
@@ -137,8 +179,8 @@ export default function App() {
         <section className="about" id="about">
           <div className="wrap">
             <div className="skills">
-              <h2>What I work with</h2>
-              <dl>{skills.map(([group, list]) => <div key={group}><dt>{group}</dt><dd>{list}</dd></div>)}</dl>
+              <h2>Skills</h2>
+              <dl>{skills.map(([group, list]) => <div key={group} className="plop"><dt>{group}</dt><dd>{list}</dd></div>)}</dl>
             </div>
             <div className="education">
               <h2>Education</h2>
@@ -157,7 +199,7 @@ export default function App() {
           <p className="actions">
             <a href={links.linkedin} {...out}>LinkedIn</a>
             <a href={links.github} {...out}>GitHub</a>
-            <a href={links.resume} {...out}>Résumé</a>
+            <a href={links.resume} {...out}>Resume</a>
           </p>
         </div>
       </footer>
