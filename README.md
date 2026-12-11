@@ -1,16 +1,19 @@
-# React + Vite
+# Sharmishtha Bharti, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**[sharmishtha-portfolio.vercel.app](https://sharmishtha-portfolio.vercel.app)**
 
-Currently, two official plugins are available:
+React and Vite, with Three.js for the chart at the top.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+- **Words, links and numbers:** `src/data.js`. Start there for any content change.
+- **Adding a big project:** copy the example above `mainProjects` in `src/data.js` and fill it in. Its section appears right after PwC. While the list is empty, nothing shows.
+- **Adding a small one:** copy a block in `side`.
+- **Page and styles:** `src/App.jsx` and `src/index.css`.
+- **The beads:** `src/beads.js`. Decoration only, they don't show any data.
+- **Résumé:** replace `public/resume.pdf`, then check the dates in `src/data.js`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Pushing to `main` publishes the site through Vercel.
