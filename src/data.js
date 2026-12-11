@@ -22,6 +22,7 @@ export const tools = [
 //           e.g. "/projects/pipeline.png". Empty = gradient cover + drawing.
 // - art:    drawing used when there's no image: "curve" | "spiral" | "words" | "scatter"
 // - colors: [blob 1, blob 2, background] for the gradient cover
+// - focus:  optional. Which side of the image to keep when it is cropped on phones, e.g. "left"
 // - wide:   true makes the card fill the whole row
 // - href:   where the card links to (GitHub, demo, write-up). "" = not clickable.
 export const projects = [
@@ -31,6 +32,15 @@ export const projects = [
     tag: "live · data viz · three.js",
     href: "https://sharmishtha-b.github.io/low-tide/",
     image: "/projects/low-tide.webp",
+    wide: true,
+  },
+  {
+    name: "Nearly",
+    blurb: "A Chrome extension that tells you how far you are from a job. Know PostgreSQL? MySQL is days away, not missing.",
+    tag: "live · chrome extension · javascript",
+    href: "https://sharmishtha-b.github.io/nearly/",
+    image: "/projects/nearly.webp",
+    focus: "left",
     wide: true,
   },
   {

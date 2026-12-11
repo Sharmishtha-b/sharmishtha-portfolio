@@ -149,7 +149,7 @@ function ProjectCard({ p, delay }) {
       className={p.wide ? "card card-wide" : "card"} style={{ cursor: p.href ? "pointer" : "default" }}>
       <div className="cover">
         <div className="cover-art" style={p.image ? undefined : { background: `radial-gradient(circle at 18% 22%, ${a} 0%, transparent 55%), radial-gradient(circle at 85% 85%, ${b} 0%, transparent 50%), ${bg}` }}>
-          {p.image ? <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /> : <CoverArt art={p.art} />}
+          {p.image ? <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" style={{ objectPosition: p.focus }} /> : <CoverArt art={p.art} />}
         </div>
         <span className="glass mono absolute left-[18px] top-[18px] rounded-full px-3 py-2 text-[11px]" style={p.image ? { background: "rgba(9,8,13,.72)" } : undefined}>{p.tag}</span>
       </div>
