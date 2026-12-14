@@ -145,7 +145,7 @@ export default function App() {
         <section className="side wrap" id="side">
           <header className="head">
             <h2>Side projects</h2>
-            <p>Quick builds, mostly for fun. All three are online.</p>
+            <p>Quick builds, mostly for fun. All four are online.</p>
           </header>
           <ul className="cards">
             {side.map((s) => (

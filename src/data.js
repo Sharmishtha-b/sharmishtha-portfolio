@@ -36,13 +36,13 @@ export const mainProjects = [];
 
 // SIDE PROJECTS. Add the next game here: copy a block and change the words.
 export const side = [
+  { id: "pixel-garden", name: "Pixel Garden", text: "A habit tracker where every habit is a pixel-art garden. Keep it up and the plants grow; skip days and weeds come back.", href: "https://sharmishtha-b.github.io/pixel-garden/", code: "https://github.com/Sharmishtha-b/pixel-garden", image: "/projects/pixel-garden.png", size: [900, 828], alt: "A pixel-art garden bed in winter, full of sunflowers, daisies and lilies, with a snowman and a cat on the fence" },
   { id: "nearly", name: "Nearly", text: "A Chrome extension that reads a job post and estimates how long each missing skill would take you to learn.", href: "https://sharmishtha-b.github.io/nearly/", code: "https://github.com/Sharmishtha-b/nearly", image: "/projects/nearly.webp", size: [1400, 1188], alt: "A job post with its skills highlighted, next to a panel showing how long each missing skill would take" },
   { id: "sorted", name: "Sorted", text: "A small daily game. Put five things in the right order in three tries.", href: "https://sharmishtha-b.github.io/sorted/", code: "https://github.com/Sharmishtha-b/sorted", image: "/projects/sorted.webp", size: [920, 1760], alt: "Five planets ranked by size, three marked right and two marked wrong" },
   { id: "low-tide", name: "Low Tide", text: "A 3D globe that shows how the world’s coasts have changed since 1985.", href: "https://sharmishtha-b.github.io/low-tide/", code: "https://github.com/Sharmishtha-b/low-tide", image: "/projects/low-tide.webp", size: [1800, 685], alt: "The same reef twice: bright coral on the left, bleached white coral on the right" },
 ];
 export const unfinished = [
   { name: "Dewpe", text: "Finds cheaper skincare with similar ingredients across 15,900 products, and sums up 1.09 million reviews by skin type." },
-  { name: "Pixel Garden", text: "A habit tracker where every habit you keep grows a flower." },
 ];
 
 // UNDERGRADUATE WORK: only the ones that hold up. Results are from the report and the notebooks.
