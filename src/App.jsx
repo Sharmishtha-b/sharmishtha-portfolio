@@ -145,7 +145,7 @@ export default function App() {
         <section className="side wrap" id="side">
           <header className="head">
             <h2>Side projects</h2>
-            <p>Quick builds, mostly for fun. All four are online.</p>
+            <p>Quick builds, mostly for fun. All five are online.</p>
           </header>
           <ul className="cards">
             {side.map((s) => (
@@ -157,8 +157,12 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <h3 className="sub">Still building</h3>
-          <dl className="pair">{unfinished.map((u) => <div key={u.name}><dt>{u.name}</dt><dd>{u.text}</dd></div>)}</dl>
+          {unfinished.length > 0 && (
+            <>
+              <h3 className="sub">Still building</h3>
+              <dl className="pair">{unfinished.map((u) => <div key={u.name}><dt>{u.name}</dt><dd>{u.text}</dd></div>)}</dl>
+            </>
+          )}
         </section>
 
         <section className="undergrad wrap" id="undergrad">
